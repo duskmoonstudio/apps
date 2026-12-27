@@ -1,52 +1,91 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dusk Moon Studio apps</title>
-<meta name="description" content="Focus Study and Paper Watch: free apps for studying and research, from Dusk Moon Studio.">
-<meta property="og:title" content="Apps | Dusk Moon Studio">
-<meta property="og:description" content="Focus Study and Paper Watch: free apps for studying and research, from Dusk Moon Studio.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%233a2a78'/%3E%3Cpath transform='translate(0,-12)' d='M103.45 44.13A46 46 0 1 0 142.75 106.99A38 38 0 1 1 103.45 44.13Z' fill='%23fff3d6'/%3E%3Cpath d='M0 150Q60 120 120 142T200 136V200H0Z' fill='%2317123a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://duskmoonstudio.com/site.css">
-<link rel="stylesheet" href="https://duskmoonstudio.com/assets/dm.css">
-<style>.btn[hidden],.soon[hidden]{display:none}</style>
+<meta name="description" content="Focus Study and Paper Watch: free computer programs for studying and research.">
+<meta property="og:title" content="Dusk Moon Studio apps">
+<meta property="og:description" content="Focus Study and Paper Watch: free computer programs for studying and research.">
+<meta property="og:image" content="https://apps.duskmoonstudio.com/img/paperwatch-papers.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%23171a21'/%3E%3Cpath d='M103.45 44.13A46 46 0 1 0 142.75 106.99A38 38 0 1 1 103.45 44.13Z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(paperwatch/fonts/inter-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(paperwatch/fonts/inter-latin-600-normal.woff2);font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--soft:#f3f4f6;--ink:#171a21;--mute:#565c69;--line:#d9dce2;--link:#1d4f91;--btn:#171a21;--btnink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--soft:#1c1f25;--ink:#eceef2;--mute:#a9b0bd;--line:#343943;--link:#9cc0f0;--btn:#eceef2;--btnink:#14161a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1.1;letter-spacing:-.022em;max-width:17ch}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;letter-spacing:-.018em}
+h3{font-size:18px;line-height:1.35}p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;color:var(--ink);text-decoration:none;padding-block:8px}
+.brand svg{width:26px;height:26px;fill:currentColor}
+nav{display:flex;gap:0 24px}nav a{font-size:16px;color:var(--ink);text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
+.open{padding-block:clamp(40px,6vw,76px) clamp(36px,5vw,60px)}.open p{margin-top:18px;font-size:19px;color:var(--mute);max-width:52ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pick{min-width:0;display:flex;flex-direction:column;background:var(--soft);border-radius:14px;padding:26px 26px 0;overflow:hidden}
+.name{display:flex;align-items:center;gap:14px}.name img{width:46px;height:46px;border-radius:10px}.name h2{font-size:26px}
+.pick>p{margin-top:14px}.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:20px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:8px;background:var(--btn);color:var(--btnink);font-weight:600;text-decoration:none}.btn:hover{opacity:.86}
+.pick .pic{margin-top:auto;height:250px;overflow:hidden;border-radius:8px 8px 0 0;box-shadow:0 0 0 1px var(--line)}.pick .pic img{width:100%;height:100%;object-fit:cover;object-position:left top}
+section{padding-block:clamp(56px,8vw,104px) 0}
+.lead{margin-top:16px;color:var(--mute);font-size:18px}
+.big{margin-top:34px;border-radius:10px;box-shadow:0 0 0 1px var(--line);width:100%}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin:36px 0 0}dt{font-weight:600}dd{margin:4px 0 0;color:var(--mute)}
+.get{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+table{width:100%;border-collapse:collapse;margin-top:28px}th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);font-weight:400}thead th,tbody th{font-weight:600}tbody th{width:22%}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.help h2{font-size:26px}.help p{margin-top:12px;color:var(--mute)}.help b{color:var(--ink)}
+footer{margin-top:clamp(56px,8vw,104px);border-top:1px solid var(--line);color:var(--mute);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:24px 32px}footer span{margin-right:auto}footer a{color:inherit;padding-block:6px}
+@media(max-width:800px){.pair,dl,.help{grid-template-columns:minmax(0,1fr)}.pick{padding:22px 20px 0}.pick .pic{height:200px}header .w{padding-block:10px 4px}.brand,footer span{width:100%}
+table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody th{display:block;width:auto;border:0;padding:18px 0 2px}td{padding:2px 0;border:0}td:before{content:attr(data-a) ": ";color:var(--mute)}tr{border-bottom:1px solid var(--line);padding-bottom:16px}}
+</style>
 </head><body>
-<header class="site-nav"><div class="in"><a class="brand" href="./"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="skA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a58"/><stop offset="0.55" stop-color="#6a3f9e"/><stop offset="1" stop-color="#f2994a"/></linearGradient><clipPath id="clA"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#clA)"><rect width="200" height="200" fill="url(#skA)"/><circle cx="40" cy="42" r="1.8" fill="#fff3d6"/><circle cx="156" cy="30" r="1.4" fill="#fff3d6"/><circle cx="170" cy="70" r="1.8" fill="#fff3d6"/><g transform="translate(0,-12)"><path d="M103.45 44.13 A46 46 0 1 0 142.75 106.99 A38 38 0 1 1 103.45 44.13 Z" fill="#fff3d6"/></g><path d="M108 21 L110.2 27.8 L117 30 L110.2 32.2 L108 39 L105.8 32.2 L99 30 L105.8 27.8 Z" fill="#f6c453"/><path d="M0 142 Q48 112 98 132 T200 126 V200 H0 Z" fill="#3a2a78"/><path d="M0 164 Q60 138 120 156 T200 150 V200 H0 Z" fill="#17123a"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="#fff3d6" stroke-opacity="0.35" stroke-width="3"/></svg>Dusk Moon Studio</a><nav aria-label="Main"><a href="./" aria-current="page">Apps</a><a href="focus/">Focus Study</a><a href="paperwatch/">Paper Watch</a><a href="games/">Games</a></nav></div></header>
-<div class="page-hero"><h1>Our apps</h1><p>Two free apps for your computer: one to study without distractions, one to keep up with research papers.</p></div>
-<main class="wrap">
-  <section class="card" id="focus-study">
-    <div class="game"><img src="img/focus-icon.webp" width="88" height="88" alt="Focus Study icon"><div><h2>Focus Study</h2><p class="tag">Study without the escape hatch.</p></div></div>
-    <p>Set a session length, and your PC becomes a locked, fullscreen study space. You still have a browser, your study folder, notes, Office files, Python and MATLAB. Leaving early takes four deliberate steps, so you get time to change your mind.</p>
-    <ul>
-      <li><b>Browser that keeps you on topic</b>: study sites and AI tools work, blocked sites don't load.</li>
-      <li><b>One folder only</b>: the study folder you choose is the only one you can reach.</li>
-      <li><b>Notes beside everything</b>, saved in your folder as you type.</li>
-      <li><b>Private</b>: no webcam, no account, nothing leaves your PC.</li>
-    </ul>
-    <div class="shots" role="group" aria-label="Focus Study screenshots"><a href="img/focus-exit.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/focus-exit.webp" width="640" height="400" alt="The steps for leaving early, open beside the code editor" loading="lazy"></a><a href="img/focus-notes.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/focus-notes.webp" width="640" height="400" alt="The notes panel beside the study files" loading="lazy"></a><a href="img/focus-slides.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/focus-slides.webp" width="640" height="400" alt="A PowerPoint file open in the app" loading="lazy"></a></div>
-    <p class="tag" style="margin-bottom:10px">Windows 10 and 11 · Free and open source · One file, no installation</p>
-    <a class="btn" href="https://github.com/duskmoonstudio/FocusStudy/releases/latest/download/FocusStudy.exe">Download for Windows</a><a class="btn ghost" href="https://github.com/duskmoonstudio/FocusStudy/releases/latest/download/FocusStudy-arm64.exe">Windows on ARM</a>
-    <p><a class="more" href="focus/">About Focus Study</a><a class="more" href="https://github.com/duskmoonstudio/FocusStudy">Source on GitHub</a></p>
-  </section>
-  <section class="card" id="paper-watch">
-    <div class="game"><img src="img/paperwatch-icon.webp" width="88" height="88" alt="Paper Watch icon"><div><h2>Paper Watch</h2><p class="tag">Follow your journals, read the papers, keep what you learn.</p></div></div>
-    <p>Paper Watch checks the journals you choose, downloads new papers through your institute's access, and tells you which ones matter for your work and why.</p>
-    <ul>
-      <li><b>Notes beside the PDF</b>, with equations, tables, drawings and notebooks.</li>
-      <li><b>Values from graphs</b>: turn a curve in a figure into a table, and check the points yourself.</li>
-      <li><b>A map of your papers</b>: every finding keeps its quote and its source.</li>
-      <li><b>Drafts in LaTeX</b> that cite only papers in your library.</li>
-    </ul>
-    <div class="shots" role="group" aria-label="Paper Watch screenshots"><a href="img/paperwatch-papers.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/paperwatch-papers.webp" width="640" height="400" alt="A list of papers, each with a score and the reason for it" loading="lazy"></a><a href="img/paperwatch-study.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/paperwatch-study.webp" width="640" height="400" alt="A paper with the reader's own notes beside it" loading="lazy"></a><a href="img/paperwatch-graph.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/paperwatch-graph.webp" width="640" height="400" alt="Points placed along the curves of a graph" loading="lazy"></a><a href="img/paperwatch-knowledge.webp" target="_blank" rel="noopener"><img class="shot ff" style="aspect-ratio:16/10;object-position:top" src="img/paperwatch-knowledge.webp" width="640" height="400" alt="A map of topics with their relations" loading="lazy"></a></div>
-    <p class="tag" style="margin-bottom:10px">Windows and Linux · Free for academic use · The AI can run on your own computer</p>
-    <span><a class="btn" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup.exe">Download for Windows</a><a class="btn ghost" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup-arm64.exe">Windows on ARM</a><a class="btn ghost" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Linux.deb">Download for Linux</a></span>
-    <p><a class="more" href="paperwatch/">About Paper Watch</a><a class="more" href="paperwatch/PaperWatch-Guide.pdf">Guide (PDF)</a><a class="more" href="https://github.com/duskmoonstudio/PaperWatch">Source on GitHub</a></p>
-  </section>
-  <section class="card narrow">
-    <h2>If Windows shows a warning</h2>
-    <p>Windows may say “Windows protected your PC”, because these apps are not signed by a company. Choose <b>More info</b>, then <b>Run anyway</b>. Questions are welcome at <a href="mailto:hello@duskmoonstudio.com">hello@duskmoonstudio.com</a>.</p>
-  </section>
+<header><div class="w"><a class="brand" href="./"><svg viewBox="48 38 100 104" aria-hidden="true"><path d="M103.45 44.13A46 46 0 1 0 142.75 106.99A38 38 0 1 1 103.45 44.13Z"/></svg>Dusk Moon Studio</a>
+<nav aria-label="Main"><a href="focus/">Focus Study</a><a href="paperwatch/">Paper Watch</a><a href="games/">Games</a></nav></div></header>
+<main class="w">
+<div class="open"><h1>Software for study and research</h1><p>Two free programs for your computer. One keeps you at your work, the other keeps you up to date with research papers.</p></div>
+<div class="pair">
+  <div class="pick"><div class="name"><img src="img/focus-icon.webp" width="46" height="46" alt=""><h2>Focus Study</h2></div>
+    <p>Turns your PC into a locked study space for as long as you choose.</p>
+    <div class="acts"><a class="btn" href="https://github.com/duskmoonstudio/FocusStudy/releases/latest/download/FocusStudy.exe">Download for Windows</a><a href="#focus-study">See what it does</a></div>
+    <div class="pic"><img src="img/focus-slides.webp" width="1400" height="913" alt="A PowerPoint file open inside Focus Study"></div></div>
+  <div class="pick"><div class="name"><img src="img/paperwatch-icon.webp" width="46" height="46" alt=""><h2>Paper Watch</h2></div>
+    <p>Finds new papers in your journals and helps you read, compare and write.</p>
+    <div class="acts"><a class="btn" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup.exe">Download for Windows</a><a href="#paper-watch">See what it does</a></div>
+    <div class="pic"><img src="img/paperwatch-papers.webp" width="1400" height="881" alt="Paper Watch showing a list of papers, each with a score and the reason for it"></div></div>
+</div>
+
+<section id="focus-study"><h2>Focus Study keeps the rest of the PC out of reach</h2>
+<p class="lead">Set a session length and the PC becomes a fullscreen study space. Leaving early takes four deliberate steps, so you get time to change your mind.</p>
+<img class="big" src="img/focus-exit.webp" width="1400" height="788" loading="lazy" alt="The steps for leaving early, open beside the code editor">
+<dl><div><dt>A browser that stays on topic</dt><dd>Study sites and AI tools work. Blocked sites don't load.</dd></div>
+<div><dt>One folder only</dt><dd>The study folder you choose is the only one you can reach.</dd></div>
+<div><dt>Your tools are inside</dt><dd>Office files, Python and MATLAB open in the study space, with notes beside them.</dd></div>
+<div><dt>Private</dt><dd>No webcam and no account. Nothing leaves your PC.</dd></div></dl>
+<div class="get"><a class="btn" href="https://github.com/duskmoonstudio/FocusStudy/releases/latest/download/FocusStudy.exe">Download for Windows</a><a href="https://github.com/duskmoonstudio/FocusStudy/releases/latest/download/FocusStudy-arm64.exe">Windows on ARM</a><a href="focus/">More about Focus Study</a></div></section>
+
+<section id="paper-watch"><h2>Paper Watch follows your journals for you</h2>
+<p class="lead">It checks the journals you choose, downloads new papers through your institute's access, and tells you which ones matter for your work and why.</p>
+<img class="big" src="img/paperwatch-study.webp" width="1366" height="860" loading="lazy" alt="A paper with the reader's own notes beside it">
+<dl><div><dt>Notes beside the PDF</dt><dd>With equations, tables, drawings and notebooks.</dd></div>
+<div><dt>Values from graphs</dt><dd>Turn a curve in a figure into a table, and check the points yourself.</dd></div>
+<div><dt>A map of your papers</dt><dd>Every finding keeps its quote and its source.</dd></div>
+<div><dt>Drafts in LaTeX</dt><dd>They cite only papers in your library.</dd></div></dl>
+<div class="get"><a class="btn" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup.exe">Download for Windows</a><a href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup-arm64.exe">Windows on ARM</a><a href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Linux.deb">Linux (.deb)</a><a href="paperwatch/">More about Paper Watch</a><a href="paperwatch/PaperWatch-Guide.pdf">Guide (PDF)</a></div></section>
+
+<section><h2>Before you download</h2>
+<table><thead><tr><td></td><th scope="col">Focus Study</th><th scope="col">Paper Watch</th></tr></thead><tbody>
+<tr><th scope="row">Works on</th><td data-a="Focus Study">Windows 10 and 11</td><td data-a="Paper Watch">Windows and Linux</td></tr>
+<tr><th scope="row">Price</th><td data-a="Focus Study">Free and open source</td><td data-a="Paper Watch">Free for academic use</td></tr>
+<tr><th scope="row">Installation</th><td data-a="Focus Study">One file, no installation</td><td data-a="Paper Watch">Installer</td></tr>
+<tr><th scope="row">AI</th><td data-a="Focus Study">AI websites open in its browser</td><td data-a="Paper Watch">Can run on your own computer</td></tr>
+<tr><th scope="row">Source code</th><td data-a="Focus Study"><a href="https://github.com/duskmoonstudio/FocusStudy">Focus Study on GitHub</a></td><td data-a="Paper Watch"><a href="https://github.com/duskmoonstudio/PaperWatch">Paper Watch on GitHub</a></td></tr></tbody></table></section>
+
+<section class="help"><div><h2>If Windows shows a warning</h2><p>Windows may say “Windows protected your PC”, because these programs are not signed by a company. Choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
+<div><h2>Questions and problems</h2><p>Write to <a href="mailto:hello@duskmoonstudio.com">hello@duskmoonstudio.com</a>. Say which program and version you use, and what you saw.</p></div></section>
 </main>
-<footer><a href="focus/">Focus Study</a> · <a href="paperwatch/">Paper Watch</a> · <a href="games/">Our games</a> · <a href="mailto:hello@duskmoonstudio.com">hello@duskmoonstudio.com</a> · © 2026 Dusk Moon Studio</footer>
+<footer><div class="w"><span>© 2026 Dusk Moon Studio</span><a href="focus/">Focus Study</a><a href="paperwatch/">Paper Watch</a><a href="games/">Games</a></div></footer>
 </body></html>
