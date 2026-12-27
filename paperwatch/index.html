@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Paper Watch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paper Watch follows the journals you choose, downloads new papers through your institute's access, and helps you read, compare and write.">
+<meta property="og:title" content="Paper Watch"><meta property="og:description" content="Follow your journals, read the papers, keep what you learn. Free for academic use."><meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Serif4;src:url(fonts/source-serif-4-latin-opsz-normal.woff2);font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1718;--soft:#5d5658;--line:#e0dadb;--accent:#7b1e2e;--tint:#f6e8eb;--deep:#5c1220}
+@media(prefers-color-scheme:dark){:root{--bg:#161314;--ink:#ece6e6;--soft:#b3a9ab;--line:#3a3234;--accent:#e59aa6;--tint:#2a1d20;--deep:#4a0f1b}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Serif4,Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,36px)}h3{font-size:23px}p{margin:.7em 0 0;max-width:66ch}
+a{color:var(--accent)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}img{max-width:100%;height:auto;display:block;border-radius:8px}
+.w{max-width:1200px;margin:auto;padding:0 max(20px,4vw)}.band{padding-block:clamp(44px,6vw,80px)}
+.top{background:var(--deep);color:#fff}.top a{color:#fff}nav{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding-block:16px}nav b{font:600 20px Serif4,Georgia,serif;margin-right:auto;display:flex;gap:10px;align-items:center}nav b img{width:30px;border-radius:6px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:26px 64px}.hero p{color:#f3dfe3;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:#fff;color:#5c1220!important}.btn.line{background:none;color:#fff!important;border:1px solid #d9a9b2}.note{font-size:15px!important}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:44px;align-items:center;margin-top:56px}.row:nth-child(odd){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.row:nth-child(odd) div{order:2}.row img{border:1px solid var(--line)}
+.tint{background:var(--tint)}ol{padding-left:1.3em;max-width:70ch}li{margin-top:.7em;padding-left:.3em}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.sub{margin-top:26px;font-size:21px}code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}[hidden]{display:none!important}
+@media(max-width:820px){.hero,.row,.row:nth-child(odd),.two{grid-template-columns:minmax(0,1fr);gap:24px}.row:nth-child(odd) div{order:0}}
+</style></head><body>
+<header class="top"><div class="w"><nav aria-label="Page"><b><img src="img/icon.png" alt="">Paper Watch</b><a href="#does">What it does</a><a href="#install">Install</a><a href="PaperWatch-Guide.pdf">Guide (PDF)</a><a href="https://github.com/duskmoonstudio/PaperWatch">GitHub</a><a href="../">All apps</a></nav>
+<div class="hero"><div><h1>Follow your journals without reading every table of contents</h1>
+<p>Paper Watch checks the journals you choose, downloads new papers through your institute's access, and tells you which ones matter for your work and why.</p>
+<div class="btns" id="get" hidden><a class="btn" id="x64" href="https://github.com/duskmoonstudio/PaperWatch/releases">Download for Windows</a><a class="btn line" id="arm" href="https://github.com/duskmoonstudio/PaperWatch/releases" hidden>Windows on ARM</a><a class="btn line" id="deb" href="https://github.com/duskmoonstudio/PaperWatch/releases" hidden>Download for Linux</a></div>
+<div class="btns" id="wait"><a class="btn" href="https://github.com/duskmoonstudio/PaperWatch/releases">See the downloads on GitHub</a></div>
+<p class="note" id="ver">Free for academic use. It runs on your own computer.</p></div>
+<img src="img/papers.webp" width="1400" height="881" alt="A list of papers on venturi cavitation, each with a score and the reason for it"></div></div></header>
+<main><section class="w band" id="does"><h2>From a new paper to your own page</h2>
+<div class="row"><div><h3>Read with your notes beside the PDF</h3><p>Write your own study of a paper with equations, tables and links to its pages. The AI's summary stays on its own tab, so you always know which words are yours.</p></div><img loading="lazy" src="img/study.webp" width="1366" height="860" alt="A paper on the left and the reader's own notes with an equation on the right"></div>
+<div class="row"><div><h3>Take the numbers out of a graph</h3><p>The Graph extractor finds the axes, curves, markers and error bars, and gives you a table for Excel or a CSV file. You check the points against the picture before you save.</p></div><img loading="lazy" src="img/graph.webp" width="1400" height="803" alt="Points placed along three curves of a graph, with a list of the curves"></div>
+<div class="row"><div><h3>See how your papers connect</h3><p>Findings from the papers become a map of topics. Every statement keeps its quote and its paper, so you can go back and check it.</p></div><img loading="lazy" src="img/knowledge.webp" width="1400" height="881" alt="A map with the topic cloud cavitation in the middle and its relations listed beside it"></div>
+<div class="row"><div><h3>Write from what you have read</h3><p>Drafts in LaTeX cite only papers in your library. Paper Watch compares cited sentences with the papers and marks what it cannot confirm. The text is a draft for you to check and rewrite.</p><p>Notebooks for classes and projects hold typed notes, drawings, check lists and Python cells.</p></div><img loading="lazy" src="img/phone.webp" width="1236" height="846" alt="Three phone screens: a list of notebooks, a note with an equation, and a drawing"></div>
+<p><small>The phone and tablet app for notes (pictured) is still being tested. There is no download for it yet. The papers in these pictures are examples.</small></p></section>
+<section class="tint" id="install"><div class="w band"><h2>Install it</h2><div class="two"><div><h3 class="sub">Windows</h3><ol>
+<li>Download the installer and open it.</li><li>Windows may say “Windows protected your PC”, because the installer is not signed by a company. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>At the first start, <b>Set up Paper Watch</b> goes through the steps with you: library folder, AI model, your research and first papers. You can skip any step.</li>
+<li>For downloads, use a computer on your institute's network or its VPN. Publishers recognise the institute by its address.</li></ol>
+<p>The AI can run on your own computer with Ollama, free of charge, or through a service you already have. Sorting and reading papers needs one of the two.</p>
+<h3 class="sub">Linux</h3><p><b>Ubuntu, Debian, Mint:</b> download the .deb file and double-click it, or run <code>sudo apt install ./PaperWatch-Linux.deb</code> in the folder it is in. Paper Watch is then in your applications menu. Right-click its icon there to quit it.</p>
+<p><b>Other distributions:</b> <a id="tar" href="https://github.com/duskmoonstudio/PaperWatch/releases">download PaperWatch-Linux.tar.gz</a>, unpack it and run <code>./install.sh</code>. It needs no administrator rights.</p>
+<h3 class="sub">Mac</h3><p>There is no installer yet. The <a href="https://github.com/duskmoonstudio/PaperWatch#readme">README</a> explains how to start it from the source.</p></div>
+<img loading="lazy" src="img/setup.webp" width="1366" height="820" alt="The setup window at the step where an AI model is chosen and downloaded"></div></div></section></main>
+<footer><div class="w">Made by Arun V T, research scholar in Aerospace Engineering, IIST, Thiruvananthapuram. Questions and bug reports: <a href="mailto:mail2arunvt@gmail.com">mail2arunvt@gmail.com</a>. Please don't redistribute modified versions without credit.</div></footer>
+<script>{   // The download buttons appear by themselves as soon as a release with installers exists.
+const $=i=>document.getElementById(i);
+fetch('https://api.github.com/repos/duskmoonstudio/PaperWatch/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
+  const f=n=>r&&r.assets.find(a=>a.name===n),x=f('PaperWatch-Setup.exe'),a=f('PaperWatch-Setup-arm64.exe');if(!x)return;
+  $('x64').href=x.browser_download_url;if(a){$('arm').href=a.browser_download_url;$('arm').hidden=false}
+  for(const [i,n] of [['deb','PaperWatch-Linux.deb'],['tar','PaperWatch-Linux.tar.gz']]){const q=f(n);if(q){$(i).href=q.browser_download_url;$(i).hidden=false}}
+  $('get').hidden=false;$('wait').hidden=true;$('ver').textContent=`Paper Watch V${r.tag_name.replace(/^v/i,'')}, ${Math.round(x.size/1048576)} MB. Free for academic use. It runs on your own computer.`;
+}).catch(()=>{});
+}</script></body></html>
