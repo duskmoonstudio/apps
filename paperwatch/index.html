@@ -27,8 +27,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <header class="top"><div class="w"><nav aria-label="Page"><b><img src="img/icon.png" alt="">Paper Watch</b><a href="#does">What it does</a><a href="#install">Install</a><a href="PaperWatch-Guide.pdf">Guide (PDF)</a><a href="https://github.com/duskmoonstudio/PaperWatch">GitHub</a><a href="../">All apps</a></nav>
 <div class="hero"><div><h1>Follow your journals without reading every table of contents</h1>
 <p>Paper Watch checks the journals you choose, downloads new papers through your institute's access, and tells you which ones matter for your work and why.</p>
-<div class="btns" id="get" hidden><a class="btn" id="x64" href="https://github.com/duskmoonstudio/PaperWatch/releases">Download for Windows</a><a class="btn line" id="arm" href="https://github.com/duskmoonstudio/PaperWatch/releases" hidden>Windows on ARM</a><a class="btn line" id="deb" href="https://github.com/duskmoonstudio/PaperWatch/releases" hidden>Download for Linux</a></div>
-<div class="btns" id="wait"><a class="btn" href="https://github.com/duskmoonstudio/PaperWatch/releases">See the downloads on GitHub</a></div>
+<div class="btns" id="get"><a class="btn" id="x64" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup.exe">Download for Windows</a><a class="btn line" id="arm" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Setup-arm64.exe">Windows on ARM</a><a class="btn line" id="deb" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Linux.deb">Download for Linux</a></div>
 <p class="note" id="ver">Free for academic use. It runs on your own computer.</p></div>
 <img src="img/papers.webp" width="1400" height="881" alt="A list of papers on venturi cavitation, each with a score and the reason for it"></div></div></header>
 <main><section class="w band" id="does"><h2>From a new paper to your own page</h2>
@@ -43,16 +42,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <li>For downloads, use a computer on your institute's network or its VPN. Publishers recognise the institute by its address.</li></ol>
 <p>The AI can run on your own computer with Ollama, free of charge, or through a service you already have. Sorting and reading papers needs one of the two.</p>
 <h3 class="sub">Linux</h3><p><b>Ubuntu, Debian, Mint:</b> download the .deb file and double-click it, or run <code>sudo apt install ./PaperWatch-Linux.deb</code> in the folder it is in. Paper Watch is then in your applications menu. Right-click its icon there to quit it.</p>
-<p><b>Other distributions:</b> <a id="tar" href="https://github.com/duskmoonstudio/PaperWatch/releases">download PaperWatch-Linux.tar.gz</a>, unpack it and run <code>./install.sh</code>. It needs no administrator rights.</p>
+<p><b>Other distributions:</b> <a id="tar" href="https://github.com/duskmoonstudio/PaperWatch/releases/latest/download/PaperWatch-Linux.tar.gz">download PaperWatch-Linux.tar.gz</a>, unpack it and run <code>./install.sh</code>. It needs no administrator rights.</p>
 <h3 class="sub">Mac</h3><p>There is no installer yet. The <a href="https://github.com/duskmoonstudio/PaperWatch#readme">README</a> explains how to start it from the source.</p></div>
 <img loading="lazy" src="img/setup.webp" width="1366" height="820" alt="The setup window at the step where an AI model is chosen and downloaded"></div></div></section></main>
 <footer><div class="w">Made by Arun V T, research scholar in Aerospace Engineering, IIST, Thiruvananthapuram. Questions and bug reports: <a href="mailto:mail2arunvt@gmail.com">mail2arunvt@gmail.com</a>. Please don't redistribute modified versions without credit.</div></footer>
-<script>{   // The download buttons appear by themselves as soon as a release with installers exists.
-const $=i=>document.getElementById(i);
+<script>   // The links above always give the newest release. This only adds its number and size.
 fetch('https://api.github.com/repos/duskmoonstudio/PaperWatch/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
-  const f=n=>r&&r.assets.find(a=>a.name===n),x=f('PaperWatch-Setup.exe'),a=f('PaperWatch-Setup-arm64.exe');if(!x)return;
-  $('x64').href=x.browser_download_url;if(a){$('arm').href=a.browser_download_url;$('arm').hidden=false}
-  for(const [i,n] of [['deb','PaperWatch-Linux.deb'],['tar','PaperWatch-Linux.tar.gz']]){const q=f(n);if(q){$(i).href=q.browser_download_url;$(i).hidden=false}}
-  $('get').hidden=false;$('wait').hidden=true;$('ver').textContent=`Paper Watch V${r.tag_name.replace(/^v/i,'')}, ${Math.round(x.size/1048576)} MB. Free for academic use. It runs on your own computer.`;
+  const x=r&&r.assets.find(a=>a.name==='PaperWatch-Setup.exe');if(!x)return;
+  document.getElementById('ver').textContent=`Paper Watch V${r.tag_name.replace(/^v/i,'')}, ${Math.round(x.size/1048576)} MB. Free for academic use. It runs on your own computer.`;
 }).catch(()=>{});
-}</script></body></html>
+</script></body></html>
